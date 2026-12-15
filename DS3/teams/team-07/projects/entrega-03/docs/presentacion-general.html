@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>SISO-UNAL — Presentación general</title>
+<style>
+  @page { size: 960px 540px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --navy:#12233d; --amber:#f2b134; --amber-d:#8a5a0b; --cream:#f5f3ee; --ink:#1c2a3f; --mut:#566176; }
+  body { font-family: "Inter","Segoe UI",Arial,sans-serif; color: var(--ink); }
+  h1,h2,h3,.num { font-family: "Space Grotesk","Segoe UI",Arial,sans-serif; }
+  .slide { width:960px; height:540px; padding:56px 64px; position:relative; overflow:hidden; page-break-after:always; background:var(--cream); }
+  .slide.dark { background:var(--navy); color:#fff; }
+  .kicker { font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--amber-d); margin-bottom:12px; }
+  .dark .kicker { color:var(--amber); }
+  h2 { font-size:32px; font-weight:600; margin-bottom:22px; }
+  h1 { font-size:84px; font-weight:700; letter-spacing:-.02em; line-height:1; margin:14px 0 18px; }
+  .lead { font-size:18px; color:var(--mut); line-height:1.45; max-width:760px; }
+  .dark .lead { color:#c3cbd9; }
+  .foot { position:absolute; left:64px; right:64px; bottom:26px; display:flex; justify-content:space-between; font-size:11px; color:#7b8496; }
+  .dark .foot { color:#8d99ae; }
+  .card { background:#fff; border-top:4px solid var(--amber); padding:18px 20px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .card h3 { font-size:16px; margin-bottom:6px; }
+  .card p { font-size:13.5px; color:var(--mut); line-height:1.45; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; }
+  .quote { border-left:4px solid var(--amber); padding-left:14px; }
+  .quote b { display:block; font-size:15px; margin-bottom:4px; color:#fff; }
+  .quote span { font-size:13.5px; color:#c3cbd9; line-height:1.4; }
+  /* flow */
+  .flow { display:flex; align-items:stretch; gap:0; margin-top:8px; }
+  .step { flex:1; background:#fff; border-top:4px solid var(--amber); padding:16px 16px 18px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .step .num { font-size:26px; color:var(--amber-d); font-weight:700; }
+  .step h3 { font-size:15px; margin:6px 0 6px; }
+  .step p { font-size:13px; color:var(--mut); line-height:1.4; }
+  .arrow { width:28px; display:flex; align-items:center; justify-content:center; color:var(--amber-d); font-size:22px; font-weight:700; }
+  .queue { margin-top:26px; background:var(--navy); color:#fff; padding:16px 22px; display:flex; align-items:center; gap:16px; font-size:14px; }
+  .queue .chips { display:flex; gap:8px; }
+  .chip { background:#1f3556; padding:6px 12px; border-radius:3px; font-size:13px; }
+  .chip.first { background:var(--amber); color:var(--navy); font-weight:700; }
+  /* rules */
+  .rules { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .rule { background:#fff; padding:16px 18px; border-left:4px solid var(--amber); box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .rule h3 { font-size:15px; margin-bottom:4px; }
+  .rule p { font-size:13px; color:var(--mut); line-height:1.4; }
+  /* table */
+  table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:10px 14px; font-weight:600; }
+  td { padding:9px 14px; border-bottom:1px solid #e6e3da; color:var(--ink); }
+  td.k { font-weight:600; font-family:"Consolas","Courier New",monospace; font-size:13px; }
+  td.m { color:var(--mut); }
+  /* layers */
+  .layers { display:flex; flex-direction:column; gap:8px; }
+  .layer { background:var(--navy); color:#fff; padding:10px 16px; font-size:13.5px; }
+  .layer b { color:var(--amber); font-family:"Consolas","Courier New",monospace; font-size:13px; }
+  .layer.mid { background:#1f3556; }
+  .layer.top { background:#fff; color:var(--ink); border-top:4px solid var(--amber); }
+  .layer.top b { color:var(--amber-d); }
+  pre { background:var(--navy); color:#d9e0ec; font-family:"Consolas","Courier New",monospace; font-size:12px; padding:12px 14px; line-height:1.5; }
+  .bul { list-style:none; font-size:14px; line-height:1.5; color:var(--ink); }
+  .bul li { padding-left:16px; position:relative; margin-bottom:7px; }
+  .bul li::before { content:""; position:absolute; left:0; top:8px; width:6px; height:6px; background:var(--amber); }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:22px; }
+  .stat .big { font-family:"Space Grotesk","Segoe UI",sans-serif; font-size:60px; font-weight:700; color:var(--amber); line-height:1; white-space:nowrap; }
+  .stat h3 { font-size:15px; margin:12px 0 6px; }
+  .stat p { font-size:13.5px; color:#c3cbd9; line-height:1.4; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide dark">
+  <div class="kicker">Estructuras de Datos · DS3 · Grupo 03 · Team-07</div>
+  <h1>SISO-UNAL</h1>
+  <p class="lead">Simulador de inscripción de asignaturas en el que el cupo liberado va a quien tiene más prioridad.</p>
+  <div class="grid3" style="margin-top:44px">
+    <div class="quote"><b>El problema</b><span>Cuando un grupo está lleno no hay lista de espera: el cupo que se libera es de quien recargue primero el sistema.</span></div>
+    <div class="quote"><b>La idea</b><span>Cada grupo tiene su lista de espera ordenada por la prioridad oficial, y el cupo pasa solo al primero que pueda tomarlo.</span></div>
+    <div class="quote"><b>El alcance</b><span>Una aplicación de consola en Java, con estructuras de datos propias y sin librerías externas.</span></div>
+  </div>
+  <div class="foot"><span>@BLlontopSec · @DfCastilloa · @hoverwars</span><span>1 / 6</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kicker">Cómo funciona</div>
+  <h2>Del grupo lleno al cupo reasignado</h2>
+  <div class="flow">
+    <div class="step"><div class="num">01</div><h3>El grupo se llena</h3><p>Cada grupo tiene cupo y horario. Un estudiante pide un grupo sin cupo.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="num">02</div><h3>Entra a la espera</h3><p>Si acepta, queda en la lista del grupo, ordenado por su prioridad.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="num">03</div><h3>Alguien cancela</h3><p>Se libera un cupo en el grupo.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="num">04</div><h3>El cupo se reasigna</h3><p>Pasa al primero de la lista que pueda tomarlo, sin intervención.</p></div>
+  </div>
+  <div class="queue">
+    <span>Lista de espera, de mayor a menor prioridad:</span>
+    <div class="chips"><span class="chip first">1.º recibe el cupo</span><span class="chip">2.º</span><span class="chip">3.º</span><span class="chip">…</span></div>
+  </div>
+  <p style="margin-top:16px;font-size:13.5px;color:var(--mut);max-width:780px;line-height:1.45">La prioridad sale de la normativa: grupo de prelación, PAPA y avance (o IPA). Son datos de entrada del simulador.</p>
+  <div class="foot"><span>SISO-UNAL · Presentación general</span><span>2 / 6</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="kicker">Qué hace la aplicación</div>
+  <h2>Reglas que el sistema hace cumplir</h2>
+  <div class="rules">
+    <div class="rule"><h3>Sin cruces de horario</h3><p>No se inscribe un grupo que choque con el horario del estudiante.</p></div>
+    <div class="rule"><h3>Una vez por asignatura</h3><p>No se aceptan dos grupos de la misma asignatura. Al conseguir cupo, el estudiante sale de las demás esperas.</p></div>
+    <div class="rule"><h3>Prerrequisitos</h3><p>Sin haberlos aprobado no se puede inscribir ni entrar a la lista de espera.</p></div>
+    <div class="rule"><h3>Fases de inscripción</h3><p>Citas, adiciones y cancelaciones, y solo cancelaciones. En la última no se inscribe ni se reasigna.</p></div>
+    <div class="rule"><h3>Sugerencias</h3><p>Si un grupo está lleno, propone otros de la misma asignatura con cupo y sin cruce.</p></div>
+    <div class="rule"><h3>Reporte de demanda</h3><p>Muestra los grupos con más estudiantes en espera.</p></div>
+  </div>
+  <div class="foot"><span>SISO-UNAL · Presentación general</span><span>3 / 6</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="kicker">Por dentro</div>
+  <h2>Estructuras propias para cada trabajo</h2>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start">
+    <table>
+      <tr><th>Estructura</th><th>Para qué</th></tr>
+      <tr><td class="k">Montículo + tabla hash</td><td class="m">Lista de espera de cada grupo</td></tr>
+      <tr><td class="k">Grafo dirigido</td><td class="m">Plan de estudios y prerrequisitos</td></tr>
+      <tr><td class="k">Árbol AVL</td><td class="m">Buscar estudiantes y grupos por código</td></tr>
+      <tr><td class="k">Lista enlazada</td><td class="m">Inscritos y horarios</td></tr>
+      <tr><td class="k">Cola y pila</td><td class="m">Orden de llegada; carrito con deshacer</td></tr>
+    </table>
+    <div class="layers">
+      <div class="layer top"><b>Menu</b> · consola interactiva</div>
+      <div class="layer mid"><b>RegistrationSystem</b> · reglas, fases y reasignación de cupos</div>
+      <div class="layer"><b>Estructuras</b> · montículo, hash, grafo, AVL, listas</div>
+    </div>
+  </div>
+  <p style="margin-top:20px;font-size:13.5px;color:var(--mut)">Sin colecciones de <span style="font-family:Consolas,monospace">java.util</span>. Entrar a la espera o sacar al primero cuesta O(log w); saber si alguien está en la espera, O(1).</p>
+  <div class="foot"><span>SISO-UNAL · Presentación general</span><span>4 / 6</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="kicker">En uso</div>
+  <h2>Cómo se usa y cómo evolucionó</h2>
+  <div class="grid2" style="gap:30px">
+    <div>
+      <ul class="bul">
+        <li><b>Demostración guiada</b> de todas las reglas: <span style="font-family:Consolas,monospace;font-size:13px">java -cp out Main</span></li>
+        <li><b>Menú interactivo</b> con datos de ejemplo: pedir y cancelar grupos, salir de una espera, ver prerrequisitos, cambiar de fase.</li>
+      </ul>
+      <pre style="margin-top:12px">Rechazado: no ha aprobado los prerrequisitos.
+Le falta aprobar: [1000004 Cálculo Diferencial]</pre>
+    </div>
+    <div>
+      <table>
+        <tr><th>Entrega</th><th>Qué sumó</th></tr>
+        <tr><td class="k">1</td><td class="m">Espera con lista ordenada, primer prototipo</td></tr>
+        <tr><td class="k">2</td><td class="m">Montículo, AVL, horarios, fases y sugerencias</td></tr>
+        <tr><td class="k">3</td><td class="m">Prerrequisitos con grafo y tabla hash en la espera</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>SISO-UNAL · Presentación general</span><span>5 / 6</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide dark">
+  <div class="kicker">Resultados y cierre</div>
+  <h2 style="margin-bottom:6px">Funciona, y lo medimos</h2>
+  <div class="stats">
+    <div class="stat"><div class="big">89</div><h3>Pruebas correctas</h3><p>0 fallidas, sobre montículo, hash, AVL, grafo, horarios y reglas.</p></div>
+    <div class="stat"><div class="big">28.700</div><h3>Estudiantes simulados</h3><p>0 reglas violadas en la simulación completa.</p></div>
+    <div class="stat"><div class="big">~2×</div><h3>Simulación más rápida</h3><p>Citas: 472 ms con montículo, 243 ms con tabla hash.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:34px;gap:30px">
+    <div class="quote"><b>Limitaciones</b><span>Datos simulados: sin base de datos ni conexión con el SIA. Sin correquisitos ni prerrequisitos alternativos («A o B»).</span></div>
+    <div class="quote"><b>Trabajo futuro</b><span>Reporte de demanda por asignatura, conteo de cupos perdidos y comparación con «gana quien recarga primero».</span></div>
+  </div>
+  <p style="margin-top:30px;font-size:18px;font-weight:600">Gracias. ¿Preguntas?</p>
+  <div class="foot"><span>AMD Ryzen 5 5600H · OpenJDK 25 · los tiempos cambian según el equipo</span><span>6 / 6</span></div>
+</section>
+
+</body>
+</html>
